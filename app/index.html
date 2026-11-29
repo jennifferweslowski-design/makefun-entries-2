@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Ledger — Household Budget Planner</title>
+<meta name="description" content="A household budget planner: track spending, plan by category, check the 50/30/20 rule and grow savings goals. All data stays in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/dashboard">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <span class="brand-name">Hearth &amp; Ledger</span>
+      <span class="brand-tag">household budget planner</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#/dashboard" data-route="dashboard">Dashboard</a>
+      <a href="#/budget" data-route="budget">Budget</a>
+      <a href="#/expenses" data-route="expenses">Expenses</a>
+      <a href="#/calculator" data-route="calculator">50/30/20 Calculator</a>
+      <a href="#/goals" data-route="goals">Savings Goals</a>
+      <a href="#/guide" data-route="guide">Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Hearth &amp; Ledger</strong> is a free planner for one household's money.
+    Your entries are saved only in this browser (localStorage) — nothing is sent
+    anywhere, and clearing your browser data resets the sample household.</p>
+    <p>Sample household: the Alvarez family — two adults, one child, monthly take-home
+    pay of $5,400. Figures are examples you can edit to match your own household.</p>
+    <p><button class="link-button" id="resetSample">Reset to the sample household</button></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
