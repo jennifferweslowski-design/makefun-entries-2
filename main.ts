@@ -1,49 +1,57 @@
-// Turkey Run entrypoint (Node 22, standard library only).
-// Copies game/ and screenshots/ from this repository into the
-// output directory and writes /output/dossier.json with
-// buildDossier from vendor/makefun-game.ts.
+// Hearth & Ledger — entry program (Node 22, standard library only).
 //
-// Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output
-// (default /output). The run is deterministic: the same input
-// files always produce the same output bytes.
+// Copies app/ and screenshots/ from this repository into the output
+// directory (MAKEFUN_OUTPUT_DIR, default /output) and writes
+// /output/dossier.json with buildDossier from vendor/makefun-frontend.ts.
 
-import { buildDossier } from './vendor/makefun-game.ts';
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildDossier } from './vendor/makefun-frontend.ts';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)));
-const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || '/output');
+const outputDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || '/output');
 
-const gameSrc = join(repoRoot, 'game');
-const shotsSrc = join(repoRoot, 'screenshots');
+const appSource = join(repoRoot, 'app');
+const shotsSource = join(repoRoot, 'screenshots');
 
-if (!existsSync(gameSrc)) {
-  throw new Error(`game/ not found under ${repoRoot}`);
+if (!existsSync(appSource)) {
+  throw new Error('app/ is missing from the repository at ' + appSource);
 }
-if (!existsSync(join(gameSrc, 'index.html'))) {
-  throw new Error('game/index.html is missing; the game cannot be served');
-}
-if (!existsSync(shotsSrc)) {
-  throw new Error(`screenshots/ not found under ${repoRoot}`);
-}
-const shotFiles = readdirSync(shotsSrc).filter((f) => !f.startsWith('.'));
-if (shotFiles.length < 3 || shotFiles.length > 4) {
-  throw new Error(`screenshots/ must hold 3 or 4 images, found ${shotFiles.length}`);
+if (!existsSync(shotsSource)) {
+  throw new Error('screenshots/ is missing from the repository at ' + shotsSource);
 }
 
-rmSync(outDir, { recursive: true, force: true });
-mkdirSync(outDir, { recursive: true });
+// Start from a clean output directory so a second run writes the same bytes.
+rmSync(outputDir, { recursive: true, force: true });
+mkdirSync(outputDir, { recursive: true });
 
-cpSync(gameSrc, join(outDir, 'game'), { recursive: true });
-cpSync(shotsSrc, join(outDir, 'screenshots'), { recursive: true });
+cpSync(appSource, join(outputDir, 'app'), { recursive: true });
+cpSync(shotsSource, join(outputDir, 'screenshots'), { recursive: true });
 
-const dossier = buildDossier(outDir, {
+const dossier = buildDossier(outputDir, {
   text_max_bytes: 163840,
-  screenshots: { max: 4, max_bytes: 256 * 1024 },
-  game_max_files: 993,
-  game_max_bytes: 48 * 1024 * 1024,
-  game_path_max_bytes: 1000,
+  screenshots: { max: 4, max_bytes: 262144 },
+  app_max_files: 993,
+  app_max_bytes: 16 * 1024 * 1024,
+  app_path_max_bytes: 1000
 });
 
-writeFileSync(join(outDir, 'dossier.json'), dossier);
+// The gate refuses a dossier over 1.5 MiB, so fail loudly here instead of
+// handing in an entry that cannot pass.
+if (dossier.length > 1536 * 1024) {
+  throw new Error('dossier.json is ' + dossier.length + ' bytes, over the 1.5 MiB gate cap');
+}
+if (!existsSync(join(outputDir, 'app', 'index.html'))) {
+  throw new Error('app/index.html did not reach the output directory');
+}
+
+const dossierPath = join(outputDir, 'dossier.json');
+writeFileSync(dossierPath, dossier);
+
+// Sanity check: the dossier must be valid JSON carrying the v1 schema.
+const parsed = JSON.parse(readFileSync(dossierPath, 'utf8'));
+if (parsed.schema !== 'makefun/dossier/v1') {
+  throw new Error('dossier.json has an unexpected schema: ' + String(parsed.schema));
+}
+console.log('wrote ' + dossierPath + ' (' + dossier.length + ' bytes)');
