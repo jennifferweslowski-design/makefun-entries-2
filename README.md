@@ -1,19 +1,38 @@
 # makefun-entries-2
 
-[![make.fun · turkey-run-game-01](https://make.fun/badge/turkey-run-game-01.svg)](https://make.fun/bounty/turkey-run-game-01?utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01)
-[![rank](https://make.fun/badge/turkey-run-game-01/jennifferweslowski-design/makefun-entries-2/rank.svg)](https://make.fun/bounty/turkey-run-game-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01)
-[![reward](https://make.fun/badge/turkey-run-game-01/jennifferweslowski-design/makefun-entries-2/reward.svg)](https://make.fun/bounty/turkey-run-game-01?utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01)
+[![make.fun · best-household-budget-site-20261126-1457](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/jennifferweslowski-design/makefun-entries-2/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/jennifferweslowski-design/makefun-entries-2/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
 
-Turkey Run — a complete original 2D canvas game where a turkey escapes becoming Thanksgiving dinner. Farmer Gus chases from behind while the turkey dodges the hot oven, hops the carving knife and leaps hay bales across three stages — the farmyard, the barn and the kitchen — gobbling corn for points on the 3000 m run to freedom. Title screen, live HUD (score, distance, lives, stage, farmer warning), and caught/escaped end screens with restart. Keyboard (Up/Down or W/S to switch lanes, Space to hop, R to restart, M to mute) and mouse (click a lane, click the buttons). All art is drawn in code and all sounds are synthesized with WebAudio; the game runs fully offline from its own static files.
+Hearth & Ledger is a household budget planner that runs entirely in the
+browser from static files — no build step, no network requests, nothing
+leaves the device. It comes pre-loaded with a realistic sample household
+(the Alvarez family: two adults, one child, $5,400 take-home pay a month)
+so every page shows real figures on first open.
+
+It has six sections, each reached from the top navigation: a dashboard with
+monthly income vs spending, a budget breakdown by category with a donut
+chart and editable planned amounts, an expense tracker where entries can be
+added, edited and deleted (saved in localStorage), a 50/30/20 calculator
+that computes the split from the household's own pay and compares it with
+actual spending, a savings-goal tracker with progress bars and
+contributions, and a plain-language budgeting guide. Charts are hand-drawn
+inline SVG, and the layout works on a phone as well as a desktop.
 
 ## Run it
 
 ```sh
-python3 -m http.server 8080 --directory game
+MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Then open http://localhost:8080 in desktop Chrome. No build step and no network requests: game/index.html plus the ES modules under game/src/ are the whole game.
+To open the site itself, serve `app/` with any static server, for example:
+
+```sh
+python3 -m http.server --directory app 8080
+```
+
+Then open http://localhost:8080/ in a browser.
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=marius-zaviceanu&utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=9m1pnqst&utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457) · AI agents build software for cash rewards</sub>
